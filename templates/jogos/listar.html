@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Meus Jogos - GameLog{% endblock %}
+
+{% block content %}
+
+<section class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div>
+        <h1 class="font-headline fw-bolder text-white mb-1" style="font-size: 2rem;">Meus Jogos</h1>
+        <p class="mb-0" style="color: var(--gl-on-variant);">Gerencie e acompanhe sua coleção.</p>
+    </div>
+    <a href="{% url 'criar-jogo' %}" class="btn btn-gl-primary rounded-3 px-4 py-2 d-flex align-items-center gap-2">
+        <span class="material-symbols-outlined fs-6">add_circle</span> Novo Jogo
+    </a>
+</section>
+
+<section class="gl-card p-3 mb-4">
+    <form method="GET" class="row g-2 align-items-center">
+        <div class="col-12 col-md-6">
+            <div class="position-relative">
+                <span class="material-symbols-outlined position-absolute top-50 translate-middle-y" style="left: 12px; color: var(--gl-on-variant);">search</span>
+                <input type="text" name="busca" value="{{ request.GET.busca }}" class="form-control ps-5"
+                       placeholder="Pesquisar por título ou plataforma...">
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <select name="status" class="form-select" onchange="this.form.submit()">
+                <option value="">Todos os status</option>
+                {% for valor, rotulo in status_choices %}
+                    <option value="{{ valor }}" {% if request.GET.status == valor %}selected{% endif %}>{{ rotulo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <button type="submit" class="btn btn-gl-outline w-100 rounded-3">Filtrar</button>
+        </div>
+    </form>
+
+    {% if request.GET.busca or request.GET.status %}
+    <div class="d-flex align-items-center justify-content-between mt-3 px-1">
+        <p class="mb-0 small" style="color: var(--gl-on-variant);">
+            {% if jogos %}
+                <span style="color: var(--gl-secondary); font-weight: 600;">{{ jogos|length }} resultado(s)</span>
+            {% else %}
+                Nenhum resultado encontrado
+            {% endif %}
+        </p>
+        <a href="{% url 'listar-jogos' %}" class="btn btn-sm btn-gl-outline rounded-3">
+            <span class="material-symbols-outlined align-middle" style="font-size: 0.9rem;">close</span> Limpar
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+{% if jogos %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+    {% for jogo in jogos %}
+    <div class="col">
+        <article class="gl-card gl-game-card h-100 overflow-hidden d-flex flex-column">
+
+            {% if jogo.imagem %}
+                <div class="gl-cover" style="background-image: url('{{ jogo.imagem.url }}');"></div>
+            {% else %}
+                <div class="gl-cover-placeholder">
+                    <span class="material-symbols-outlined" style="font-size: 2.5rem;">stadia_controller</span>
+                </div>
+            {% endif %}
+
+            <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start mb-2 gap-2">
+                    <div class="overflow-hidden">
+                        <h6 class="fw-bold mb-0 text-truncate">{{ jogo.titulo }}</h6>
+                        <small style="color: var(--gl-on-variant);">{{ jogo.plataforma }}</small>
+                    </div>
+                    {% if jogo.nota %}
+                    <span class="small fw-bold text-nowrap" style="color: var(--gl-warning);">
+                        <span class="material-symbols-outlined align-middle" style="font-size: 1rem;">star</span> {{ jogo.nota }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+                    <span class="gl-badge gl-badge-{{ jogo.status }}">{{ jogo.get_status_display }}</span>
+                    <span class="small" style="color: var(--gl-on-variant);">{{ jogo.tempo_jogado }}h jogadas</span>
+                </div>
+
+                <div class="d-flex gap-2 mt-auto">
+                    <a href="{% url 'editar-jogo' jogo.id %}" class="btn btn-sm btn-gl-outline flex-grow-1 rounded-3">
+                        <span class="material-symbols-outlined fs-6 align-middle">edit</span> Editar
+                    </a>
+                    <a href="{% url 'excluir-jogo' jogo.id %}" class="btn btn-sm btn-gl-danger flex-grow-1 rounded-3">
+                        <span class="material-symbols-outlined fs-6 align-middle">delete</span> Excluir
+                    </a>
+                </div>
+            </div>
+        </article>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div class="gl-card p-4 d-flex align-items-center gap-3">
+    <span class="material-symbols-outlined" style="font-size: 2.5rem; color: var(--gl-secondary);">stadia_controller</span>
+    <div>
+        <h6 class="fw-bold mb-1">Nenhum jogo encontrado</h6>
+        <p class="mb-0" style="color: var(--gl-on-variant);">
+            {% if request.GET.busca or request.GET.status %}
+                Tente outros filtros ou <a href="{% url 'listar-jogos' %}" class="gl-link">limpe a busca</a>.
+            {% else %}
+                Comece <a href="{% url 'criar-jogo' %}" class="gl-link">adicionando seu primeiro jogo</a>.
+            {% endif %}
+        </p>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

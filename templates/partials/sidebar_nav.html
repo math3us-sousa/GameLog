@@ -1,0 +1,38 @@
+{% load static %}
+<div class="gl-brand">
+    <div class="gl-brand-icon">
+        <span class="material-symbols-outlined">sports_esports</span>
+    </div>
+    <div>
+        <div class="gl-brand-title">GameLog</div>
+        <div class="gl-brand-subtitle">Minha Biblioteca</div>
+    </div>
+</div>
+
+<nav class="gl-nav">
+    <a href="{% url 'home' %}"
+       class="gl-nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+        <span class="material-symbols-outlined">dashboard</span>
+        Dashboard
+    </a>
+    <a href="{% url 'listar-jogos' %}"
+       class="gl-nav-link {% if request.resolver_match.url_name == 'listar-jogos' %}active{% endif %}">
+        <span class="material-symbols-outlined">stadia_controller</span>
+        Meus Jogos
+    </a>
+    <a href="{% url 'criar-jogo' %}"
+       class="gl-nav-link {% if request.resolver_match.url_name == 'criar-jogo' %}active{% endif %}">
+        <span class="material-symbols-outlined">add_circle</span>
+        Adicionar Jogo
+    </a>
+</nav>
+
+<div class="gl-sidebar-footer">
+    <div class="gl-user-chip">
+        <span class="material-symbols-outlined">account_circle</span>
+        <span class="text-truncate">{{ request.user.username }}</span>
+    </div>
+    <a href="{% url 'logout' %}" class="btn btn-sm btn-gl-outline rounded-3" title="Sair">
+        <span class="material-symbols-outlined" style="font-size: 1.1rem;">logout</span>
+    </a>
+</div>

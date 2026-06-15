@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - GameLog{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="font-headline fw-bold text-white">Olá, {{ request.user.username }} 👋</h2>
+    <p class="mb-0" style="color: var(--gl-on-variant);">Aqui está um resumo da sua biblioteca de jogos.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="gl-card gl-stat-card h-100">
+            <div class="gl-stat-label mb-2">Total de Jogos</div>
+            <div class="gl-stat-value">{{ total_jogos }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="gl-card gl-stat-card h-100">
+            <div class="gl-stat-label mb-2">Horas Jogadas</div>
+            <div class="gl-stat-value">{{ total_horas }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="gl-card gl-stat-card h-100">
+            <div class="gl-stat-label mb-2">Zerados</div>
+            <div class="gl-stat-value" style="color: var(--gl-success);">{{ total_zerados }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="gl-card gl-stat-card h-100">
+            <div class="gl-stat-label mb-2">Na Fila</div>
+            <div class="gl-stat-value" style="color: var(--gl-queue);">{{ total_fila }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="gl-card p-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h5 class="font-headline fw-bold mb-0">Jogando Atualmente</h5>
+        <a href="{% url 'listar-jogos' %}?status=JOGANDO" class="gl-link small">Ver todos</a>
+    </div>
+
+    {% if jogando %}
+    <div class="row g-3">
+        {% for jogo in jogando %}
+        <div class="col-12 col-md-6">
+            <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background: var(--gl-surface-2);">
+                {% if jogo.imagem %}
+                    <div class="rounded-3 flex-shrink-0" style="width: 56px; height: 56px; background-size: cover; background-position: center; background-image: url('{{ jogo.imagem.url }}');"></div>
+                {% else %}
+                    <div class="gl-cover-placeholder rounded-3 flex-shrink-0" style="width: 56px; height: 56px;">
+                        <span class="material-symbols-outlined">stadia_controller</span>
+                    </div>
+                {% endif %}
+                <div class="overflow-hidden">
+                    <div class="fw-bold text-truncate">{{ jogo.titulo }}</div>
+                    <div class="small text-truncate" style="color: var(--gl-on-variant);">{{ jogo.plataforma }} · {{ jogo.tempo_jogado }}h jogadas</div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="mb-0" style="color: var(--gl-on-variant);">
+        Nenhum jogo em andamento no momento. <a href="{% url 'criar-jogo' %}" class="gl-link">Adicionar um jogo</a>.
+    </p>
+    {% endif %}
+</div>
+
+{% endblock %}

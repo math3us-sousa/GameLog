@@ -1,0 +1,388 @@
+:root {
+  --gl-bg: #060914;
+  --gl-surface: #0f1426;
+  --gl-surface-2: #161d35;
+  --gl-border: rgba(255, 255, 255, 0.08);
+
+  --gl-primary: #8b5cf6;
+  --gl-primary-soft: rgba(139, 92, 246, 0.14);
+  --gl-secondary: #a78bfa;
+
+  --gl-on-surface: #e7e9f7;
+  --gl-on-variant: #94a3b8;
+
+  --gl-success: #4ade80;
+  --gl-warning: #facc15;
+  --gl-danger: #ff716c;
+  --gl-info: #60a5fa;
+  --gl-queue: #94a3b8;
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--gl-bg);
+  color: var(--gl-on-surface);
+  min-height: 100vh;
+}
+
+.font-headline {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+}
+
+.gl-link {
+  color: var(--gl-secondary);
+  font-weight: 600;
+}
+
+/* ============ SIDEBAR ============ */
+.gl-sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--gl-surface);
+  border-right: 1px solid var(--gl-border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  z-index: 1030;
+}
+
+.gl-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.5rem 1.25rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--gl-border);
+}
+
+.gl-brand-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gl-primary) 0%, var(--gl-secondary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.gl-brand-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.gl-brand-subtitle {
+  font-size: 0.65rem;
+  color: var(--gl-on-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.gl-nav {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+
+.gl-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  color: var(--gl-on-variant);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gl-nav-link .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.gl-nav-link:hover {
+  background-color: var(--gl-surface-2);
+  color: var(--gl-on-surface);
+}
+
+.gl-nav-link.active {
+  background-color: var(--gl-primary-soft);
+  color: var(--gl-secondary);
+}
+
+.gl-sidebar-footer {
+  border-top: 1px solid var(--gl-border);
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gl-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--gl-on-variant);
+  overflow: hidden;
+}
+
+.gl-user-chip .material-symbols-outlined {
+  color: var(--gl-secondary);
+}
+
+/* ============ MAIN AREA ============ */
+.gl-main {
+  margin-left: 250px;
+  padding: 2rem 2.5rem;
+  min-height: 100vh;
+}
+
+.gl-topbar {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .gl-sidebar.gl-sidebar-desktop {
+    display: none;
+  }
+
+  .gl-main {
+    margin-left: 0;
+    padding: 1.25rem;
+  }
+
+  .gl-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* ============ CARDS / ELEMENTOS ============ */
+.gl-card {
+  background-color: var(--gl-surface);
+  border: 1px solid var(--gl-border);
+  border-radius: 16px;
+}
+
+.gl-stat-card {
+  padding: 1.25rem;
+}
+
+.gl-stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gl-on-variant);
+}
+
+.gl-stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* badges de status */
+.gl-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.gl-badge-NA_FILA {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--gl-queue);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.gl-badge-JOGANDO {
+  background: rgba(96, 165, 250, 0.12);
+  color: var(--gl-info);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.gl-badge-PAUSADO {
+  background: rgba(250, 204, 21, 0.12);
+  color: var(--gl-warning);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+}
+
+.gl-badge-ZERADO {
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--gl-success);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+}
+
+.gl-badge-ABANDONADO {
+  background: rgba(255, 113, 108, 0.12);
+  color: var(--gl-danger);
+  border: 1px solid rgba(255, 113, 108, 0.25);
+}
+
+/* botões */
+.btn-gl-primary {
+  background: linear-gradient(135deg, var(--gl-primary) 0%, var(--gl-secondary) 100%);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+}
+
+.btn-gl-primary:hover {
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+.btn-gl-outline {
+  background: transparent;
+  border: 1px solid var(--gl-border);
+  color: var(--gl-on-variant);
+  font-weight: 600;
+}
+
+.btn-gl-outline:hover {
+  color: var(--gl-on-surface);
+  border-color: var(--gl-secondary);
+  background: var(--gl-surface-2);
+}
+
+.btn-gl-danger {
+  background-color: rgba(255, 113, 108, 0.1);
+  color: var(--gl-danger);
+  border: 1px solid rgba(255, 113, 108, 0.3);
+  font-weight: 700;
+}
+
+.btn-gl-danger:hover {
+  background-color: rgba(255, 113, 108, 0.18);
+  color: var(--gl-danger);
+}
+
+/* inputs (cobre tambem os campos gerados por {{ form.as_p }}) */
+.form-control,
+.form-select {
+  background-color: var(--gl-surface-2) !important;
+  border: 1px solid var(--gl-border) !important;
+  color: var(--gl-on-surface) !important;
+  border-radius: 10px;
+}
+
+.form-control::placeholder {
+  color: var(--gl-on-variant);
+  opacity: 0.7;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--gl-secondary) !important;
+  box-shadow: 0 0 0 0.2rem var(--gl-primary-soft) !important;
+}
+
+form p label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gl-on-variant);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+form p {
+  margin-bottom: 1.1rem;
+}
+
+form ul.errorlist {
+  color: var(--gl-danger);
+  font-size: 0.8rem;
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.25rem;
+}
+
+/* capa do jogo */
+.gl-cover {
+  height: 170px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--gl-surface-2);
+}
+
+.gl-cover-placeholder {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--gl-surface-2);
+  color: var(--gl-on-variant);
+}
+
+/* hover nos cards de jogos */
+.gl-game-card {
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.gl-game-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gl-secondary);
+}
+
+/* footer */
+.gl-footer {
+  color: var(--gl-on-variant);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+}
+/* ============ CAMPOS DO FORMULÁRIO ============ */
+.gl-field-group {
+  margin-bottom: 1.25rem;
+}
+
+.gl-field-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gl-on-variant);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.gl-field-label .material-symbols-outlined {
+  font-size: 1.1rem;
+  color: var(--gl-secondary);
+}
+
+.gl-field-help {
+  font-size: 0.75rem;
+  color: var(--gl-on-variant);
+  display: block;
+  margin-top: 0.35rem;
+}

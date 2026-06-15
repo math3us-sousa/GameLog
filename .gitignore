@@ -1,0 +1,16 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+db.sqlite3
+.env
+
+# Ionic / Angular / Node
+node_modules/
+dist/
+www/
+.angular/
+media/

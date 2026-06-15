@@ -4,27 +4,29 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <div class="ion-text-center ion-margin-bottom">
-    <h2>Bem-vindo!</h2>
-    <p>Acesse sua biblioteca de jogos</p>
+<ion-content>
+  <div class="login-wrapper">
+    <div class="ion-text-center">
+      <h2>GameLog</h2>
+      <p>Acesse sua biblioteca de jogos</p>
+    </div>
+
+    <ion-item>
+      <ion-label position="floating" style="color: #94a3b8;">Usuário</ion-label>
+      <ion-input [(ngModel)]="usuario" type="text"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating" style="color: #94a3b8;">Senha</ion-label>
+      <ion-input [(ngModel)]="senha" type="password"></ion-input>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="erro">
+      <p class="ion-text-center" style="margin-top: 10px;">Usuário ou senha inválidos.</p>
+    </ion-text>
+
+    <ion-button expand="block" (click)="fazerLogin()">
+      Entrar
+    </ion-button>
   </div>
-
-  <ion-item>
-    <ion-label position="floating">Usuário</ion-label>
-    <ion-input [(ngModel)]="usuario" type="text"></ion-input>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="floating">Senha</ion-label>
-    <ion-input [(ngModel)]="senha" type="password"></ion-input>
-  </ion-item>
-
-  <ion-text color="danger" *ngIf="erro">
-    <p class="ion-text-center">Usuário ou senha inválidos.</p>
-  </ion-text>
-
-  <ion-button expand="block" class="ion-margin-top" (click)="fazerLogin()">
-    Entrar
-  </ion-button>
 </ion-content>

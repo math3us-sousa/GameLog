@@ -35,3 +35,39 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+/* Importando a fonte do projeto Web */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Forçando o fundo escuro do GameLog em todas as telas */
+ion-content {
+  --background: #060914;
+  color: #e7e9f7;
+}
+
+/* Estilizando os Cards para ficarem iguais aos do Django */
+ion-card {
+  --background: #0f1426;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilizando os Inputs (Campos de texto) */
+ion-item {
+  --background: #161d35;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-radius: 10px;
+  margin-bottom: 12px;
+  --color: #e7e9f7;
+}
+
+/* Estilizando o cabeçalho superior */
+ion-toolbar {
+  --background: #0f1426;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --color: #ffffff;
+}

@@ -1,20 +1,53 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Meus Jogos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="sair()">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<ion-content>
+  <div class="ion-padding ion-text-center" *ngIf="jogos.length === 0">
+    <h3 style="color: #ffffff;">Sua biblioteca está vazia</h3>
+    <p style="color: #94a3b8;">Adicione jogos para começar.</p>
   </div>
+
+  <ion-list style="background: transparent;">
+    <ion-card *ngFor="let jogo of jogos">
+      <ion-card-header>
+        <ion-card-subtitle>{{ jogo.plataforma }}</ion-card-subtitle>
+        <ion-card-title>{{ jogo.titulo }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          
+          <div>
+            <ion-badge color="tertiary" class="ion-margin-end">{{ jogo.status }}</ion-badge>
+            <span *ngIf="jogo.nota">⭐ {{ jogo.nota }}/10</span>
+          </div>
+          
+          <div>
+            <ion-button fill="clear" color="primary" [routerLink]="['/jogo-form', jogo.id]">
+              <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+            
+            <ion-button fill="clear" color="danger" (click)="confirmarExclusao(jogo)">
+              <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+        <p class="ion-margin-top" style="font-size: 0.85rem; color: #94a3b8;">{{ jogo.tempo_jogado }}h jogadas</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="secondary" (click)="novoJogo()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

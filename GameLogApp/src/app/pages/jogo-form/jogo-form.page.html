@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Novo Jogo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Título</ion-label>
+    <ion-input [(ngModel)]="jogo.titulo" type="text" placeholder="Ex: Elden Ring"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Plataforma</ion-label>
+    <ion-input [(ngModel)]="jogo.plataforma" type="text" placeholder="Ex: PC, PS5"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Status</ion-label>
+    <ion-select [(ngModel)]="jogo.status">
+      <ion-select-option value="NA_FILA">Na Fila</ion-select-option>
+      <ion-select-option value="JOGANDO">Jogando</ion-select-option>
+      <ion-select-option value="PAUSADO">Pausado</ion-select-option>
+      <ion-select-option value="ZERADO">Zerado</ion-select-option>
+      <ion-select-option value="ABANDONADO">Abandonado</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Nota (1 a 10)</ion-label>
+    <ion-input [(ngModel)]="jogo.nota" type="number"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Horas Jogadas</ion-label>
+    <ion-input [(ngModel)]="jogo.tempo_jogado" type="number"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="salvar()">
+    Salvar Jogo
+  </ion-button>
+</ion-content>

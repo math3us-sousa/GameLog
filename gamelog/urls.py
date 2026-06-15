@@ -4,6 +4,13 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 from gamelog.views import Login, Home, Logout, Registro
+from rest_framework.authtoken.views import obtain_auth_token
+from rest_framework.routers import DefaultRouter
+from jogos.api_views import JogoViewSet
+
+# Configuração do Router da API
+router = DefaultRouter()
+router.register(r'jogos', JogoViewSet, basename='api-jogos')
 
 urlpatterns = [
     path('', Login.as_view(), name='index'),
@@ -13,6 +20,10 @@ urlpatterns = [
 
     path('admin/', admin.site.urls),
     path('jogos/', include('jogos.urls')),
+
+    # ROTAS DO MOBILE / API
+    path('api/', include(router.urls)), # Todas as rotas JSON de jogos
+    path('api/token/', obtain_auth_token, name='api_token_auth'), # Endpoint onde o Ionic fará Login
 ]
 
 if settings.DEBUG:

@@ -1,2 +1,39 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+/* ========================================================
+   FORÇANDO AS CORES DO GAMELOG (SOBRESCREVENDO O IONIC)
+   ======================================================== */
+:root {
+  /* Cor Primária (Roxo do botão) */
+  --ion-color-primary: #8b5cf6;
+  --ion-color-primary-rgb: 139,92,246;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #7a51d8;
+  --ion-color-primary-tint: #976cf7;
+
+  /* Cor Secundária */
+  --ion-color-secondary: #a78bfa;
+  --ion-color-secondary-rgb: 167,139,250;
+  
+  /* Cor de Perigo (Botão Excluir) */
+  --ion-color-danger: #ff716c;
+  --ion-color-danger-rgb: 255,113,108;
+
+  /* Cor de Sucesso (Zerado) */
+  --ion-color-success: #4ade80;
+  
+  /* Cor de Aviso (Pausado) */
+  --ion-color-warning: #facc15;
+}
+
+/* Força os botões principais a usarem o gradiente */
+ion-button[color="primary"] {
+  --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --border-radius: 10px;
+  font-weight: 700;
+}
+
+ion-button[expand="block"] {
+  --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --border-radius: 10px;
+  font-weight: 700;
+  margin-top: 20px;
+}

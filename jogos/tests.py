@@ -3,6 +3,10 @@ from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from jogos.models import Jogo
 from jogos.forms import FormularioJogo
+from rest_framework.test import APITestCase
+from rest_framework import status
+from django.urls import reverse
+
 
 class TestesRegraNota(TestCase):
     '''Regra 1: não pode dar nota se o status for "Na Fila" ou "Jogando".
@@ -164,3 +168,32 @@ class TestesFormularioJogo(TestCase):
         }, usuario=self.usuario)
 
         self.assertTrue(form.is_valid())
+
+class TestesSegurancaAPI(APITestCase):
+    '''Garante as regras de negócio da API: Token obrigatório e isolamento de dados.'''
+
+    def setUp(self):
+        self.usuario1 = User.objects.create_user(username='jogador1', password='123')
+        self.usuario2 = User.objects.create_user(username='jogador2', password='123')
+
+        # Criamos jogos para os dois usuários
+        Jogo.objects.create(usuario=self.usuario1, titulo='The Last of Us', plataforma='PS5')
+        Jogo.objects.create(usuario=self.usuario2, titulo='Halo', plataforma='Xbox')
+
+        self.url_lista_jogos = '/api/jogos/'
+
+    def test_erro_401_sem_token(self):
+        '''A API deve retornar Erro 401 se não enviarmos o Token.'''
+        response = self.client.get(self.url_lista_jogos)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_listar_apenas_jogos_do_usuario_logado(self):
+        '''A API deve retornar apenas os jogos de quem é o dono do Token.'''
+        # Simulamos o envio do Token do usuario1
+        self.client.force_authenticate(user=self.usuario1)
+        response = self.client.get(self.url_lista_jogos)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        # O banco tem 2 jogos no total, mas a API deve retornar apenas o 1 jogo do usuario1
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]['titulo'], 'The Last of Us')

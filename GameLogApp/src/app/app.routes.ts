@@ -14,4 +14,13 @@ export const routes: Routes = [
     path: 'login',
     loadComponent: () => import('./pages/login/login.page').then( m => m.LoginPage)
   },
+  {
+    path: 'jogo-form',
+    loadComponent: () => import('./pages/jogo-form/jogo-form.page').then( m => m.JogoFormPage)
+  },
+  {
+    //Mesma página, mas recebendo o ID do jogo
+    path: 'jogo-form/:id',
+    loadComponent: () => import('./pages/jogo-form/jogo-form.page').then( m => m.JogoFormPage)
+  },
 ];

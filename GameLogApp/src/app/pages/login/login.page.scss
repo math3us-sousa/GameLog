@@ -1,0 +1,19 @@
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+}
+
+h2 {
+  font-weight: 800;
+  color: #ffffff;
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+p {
+  color: #94a3b8;
+  margin-bottom: 30px;
+}

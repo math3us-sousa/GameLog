@@ -23,6 +23,9 @@ export class AuthService {
       })
     );
   }
+  registrar(username: string, password: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/registro/`, { username, password });
+  }
 
   // Pega o token salvo para usarmos nas próximas requisições
   getToken(): string | null {

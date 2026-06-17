@@ -31,7 +31,7 @@ export class HomePage {
     private authService: AuthService,
     private jogoService: JogoService,
     private router: Router,
-    private alertController: AlertController // Injetado aqui para ser usado
+    private alertController: AlertController 
   ) {
     addIcons({ logOutOutline, addOutline, trashOutline, createOutline });
   }
@@ -49,7 +49,6 @@ export class HomePage {
     });
   }
 
-  // --- NOVA FUNÇÃO COM O ALERTA DE CONFIRMAÇÃO ---
   async confirmarExclusao(jogo: any) {
     const alert = await this.alertController.create({
       header: 'Excluir Jogo?',
@@ -62,9 +61,9 @@ export class HomePage {
         },
         {
           text: 'Sim, Excluir',
-          role: 'destructive', // Fica vermelho em celulares iOS
+          role: 'destructive', 
           handler: () => {
-            this.excluirJogo(jogo.id); // Só chama a API se clicar em SIM
+            this.excluirJogo(jogo.id); 
           }
         }
       ]
@@ -75,7 +74,7 @@ export class HomePage {
   excluirJogo(id: number) {
     this.jogoService.deleteJogo(id).subscribe({
       next: () => {
-        this.carregarJogos(); // Recarrega a lista
+        this.carregarJogos(); 
       },
       error: (err) => console.error('Erro ao excluir', err)
     });

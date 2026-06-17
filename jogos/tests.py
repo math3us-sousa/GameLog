@@ -45,7 +45,6 @@ class TestesRegraNota(TestCase):
             status='ZERADO',
             nota=10,
         )
-        # Não deve lançar exceção
         jogo.full_clean()
 
     def test_sem_nota_e_sempre_valido(self):
@@ -118,7 +117,6 @@ class TestesRegraTituloDuplicado(TestCase):
             plataforma='PS5',
             status='NA_FILA',
         )
-        # Não deve lançar exceção
         outro.full_clean()
 
     def test_permite_mesmo_titulo_para_usuarios_diferentes(self):
@@ -129,7 +127,6 @@ class TestesRegraTituloDuplicado(TestCase):
             plataforma='PC',
             status='NA_FILA',
         )
-        # Não deve lançar exceção
         outro.full_clean()
 
 class TestesFormularioJogo(TestCase):
@@ -176,7 +173,6 @@ class TestesSegurancaAPI(APITestCase):
         self.usuario1 = User.objects.create_user(username='jogador1', password='123')
         self.usuario2 = User.objects.create_user(username='jogador2', password='123')
 
-        # Criamos jogos para os dois usuários
         Jogo.objects.create(usuario=self.usuario1, titulo='The Last of Us', plataforma='PS5')
         Jogo.objects.create(usuario=self.usuario2, titulo='Halo', plataforma='Xbox')
 
@@ -189,11 +185,9 @@ class TestesSegurancaAPI(APITestCase):
 
     def test_listar_apenas_jogos_do_usuario_logado(self):
         '''A API deve retornar apenas os jogos de quem é o dono do Token.'''
-        # Simulamos o envio do Token do usuario1
         self.client.force_authenticate(user=self.usuario1)
         response = self.client.get(self.url_lista_jogos)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        # O banco tem 2 jogos no total, mas a API deve retornar apenas o 1 jogo do usuario1
         self.assertEqual(len(response.data), 1)
         self.assertEqual(response.data[0]['titulo'], 'The Last of Us')

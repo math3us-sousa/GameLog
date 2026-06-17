@@ -7,6 +7,7 @@ from gamelog.views import Login, Home, Logout, Registro
 from rest_framework.authtoken.views import obtain_auth_token
 from rest_framework.routers import DefaultRouter
 from jogos.api_views import JogoViewSet
+from jogos.api_views import JogoViewSet, RegistroAPIView
 
 # Configuração do Router da API
 router = DefaultRouter()
@@ -21,9 +22,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('jogos/', include('jogos.urls')),
 
-    # ROTAS DO MOBILE / API
+    # Rotas da API
     path('api/', include(router.urls)), # Todas as rotas JSON de jogos
     path('api/token/', obtain_auth_token, name='api_token_auth'), # Endpoint onde o Ionic fará Login
+    path('api/registro/', RegistroAPIView.as_view(), name='api_registro'), # Endpoint para registro de novos usuários
 ]
 
 if settings.DEBUG:

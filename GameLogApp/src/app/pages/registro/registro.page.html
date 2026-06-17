@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Criar Conta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-wrapper" style="display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 20px;">
+    <div class="ion-text-center">
+      <h2 style="font-weight: 800; color: #ffffff; font-size: 2rem; margin-bottom: 5px;">Novo Jogador</h2>
+      <p style="color: #94a3b8; margin-bottom: 30px;">Crie sua biblioteca pessoal</p>
+    </div>
+
+    <ion-item style="--background: #161d35; --border-radius: 10px; margin-bottom: 12px;">
+      <ion-label position="floating" style="color: #94a3b8;">Novo Usuário</ion-label>
+      <ion-input [(ngModel)]="usuario" type="text" style="color: #e7e9f7;"></ion-input>
+    </ion-item>
+
+    <ion-item style="--background: #161d35; --border-radius: 10px; margin-bottom: 12px;">
+      <ion-label position="floating" style="color: #94a3b8;">Senha</ion-label>
+      <ion-input [(ngModel)]="senha" type="password" style="color: #e7e9f7;"></ion-input>
+    </ion-item>
+
+    <ion-item style="--background: #161d35; --border-radius: 10px; margin-bottom: 12px;">
+      <ion-label position="floating" style="color: #94a3b8;">Confirmar Senha</ion-label>
+      <ion-input [(ngModel)]="confirmaSenha" type="password" style="color: #e7e9f7;"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="criarConta()" style="--background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%); --border-radius: 10px; font-weight: 700; margin-top: 20px;">
+      Criar Conta
+    </ion-button>
+  </div>
+</ion-content>
